@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Айналайын — Духовный код</title>
+    
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/recharts/umd/Recharts.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 20s linear infinite;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { 
+            PieChart, Pie, Cell, ResponsiveContainer, 
+            BarChart, Bar, XAxis, YAxis, Tooltip, Legend 
+        } = Recharts;
+
+        // Компонент-заглушка для иконок Lucide (так как в CDN они работают иначе)
+        const Icon = ({ name, className }) => {
+            const [iconHtml, setIconHtml] = useState('');
+            
+            useEffect(() => {
+                if (window.lucide) {
+                    const icon = window.lucide.icons[name];
+                    if (icon) {
+                        const svg = icon.toSvg({ class: className });
+                        setIconHtml(svg);
+                    }
+                }
+            }, [name, className]);
+
+            return <span dangerouslySetInnerHTML={{ __html: iconHtml }} />;
+        };
+
+        const App = () => {
+            const [activeTab, setActiveTab] = useState('theory');
+
+            const awarenessData = [
+                { name: 'Знают значение', value: 37, color: '#FACC15' },
+                { name: 'Не знают', value: 24, color: '#FFFFFF' }
+            ];
+
+            const usageData = [
+                { name: 'Слышат в свой адрес', value: 6, color: '#FACC15' },
+                { name: 'Никто не называет', value: 55, color: '#0EA5E9' }
+            ];
+
+            const associations = [
+                { text: 'Бабушка', size: 'text-4xl', color: 'text-yellow-400' },
+                { text: 'Тепло', size: 'text-3xl', color: 'text-white' },
+                { text: 'Математика', size: 'text-2xl', color: 'text-sky-200' },
+                { text: 'Кульжихан Байкеновна', size: 'text-xl', color: 'text-yellow-200' },
+                { text: 'Любовь', size: 'text-3xl', color: 'text-white' },
+                { text: 'Защита', size: 'text-2xl', color: 'text-sky-100' },
+                { text: 'Артем', size: 'text-lg', color: 'text-yellow-500' },
+                { text: 'Степь', size: 'text-2xl', color: 'text-white' },
+                { text: 'Родное', size: 'text-3xl', color: 'text-yellow-300' },
+            ];
+
+            return (
+                <div className="min-h-screen bg-sky-600 text-white font-sans selection:bg-yellow-400 selection:text-sky-900">
+                    
+                    <header className="py-20 px-6 text-center bg-gradient-to-b from-sky-500 to-sky-600 relative overflow-hidden">
+                        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-64 h-64 bg-yellow-400/20 blur-[100px] rounded-full"></div>
+                        <div className="relative z-10">
+                            <div className="flex justify-center mb-6">
+                                <Icon name="Sun" className="w-16 h-16 text-yellow-400 animate-spin-slow" />
+                            </div>
+                            <h1 className="text-5xl md:text-7xl font-black mb-4 tracking-tight drop-shadow-lg uppercase">Айналайын</h1>
+                            <p className="text-xl md:text-2xl font-light text-sky-100 max-w-3xl mx-auto uppercase tracking-[0.2em]">
+                                Духовный код великой степи
+                            </p>
+                            <div className="mt-8 flex justify-center gap-4 text-sm font-medium">
+                                <span className="bg-white/10 px-4 py-1 rounded-full border border-white/20">Проект: Симбаева Д., Утегенова А.</span>
+                            </div>
+                        </div>
+                    </header>
+
+                    <nav className="sticky top-0 z-50 bg-sky-700/80 backdrop-blur-md border-b border-white/10">
+                        <div className="max-w-5xl mx-auto flex overflow-x-auto no-scrollbar py-2 px-4 gap-2">
+                            {[
+                                { id: 'theory', label: 'Теория', icon: 'Book' },
+                                { id: 'research', label: 'Исследование', icon: 'BarChart2' },
+                                { id: 'poetry', label: 'Поэзия', icon: 'Quote' },
+                                { id: 'media', label: 'Видео', icon: 'Play' }
+                            ].map(tab => (
+                                <button
+                                    key={tab.id}
+                                    onClick={() => setActiveTab(tab.id)}
+                                    className={`flex items-center gap-2 px-6 py-3 rounded-full whitespace-nowrap transition-all ${
+                                        activeTab === tab.id ? 'bg-yellow-400 text-sky-900 font-bold shadow-lg' : 'hover:bg-white/10'
+                                    }`}
+                                >
+                                    <Icon name={tab.icon} className="w-4 h-4" /> {tab.label}
+                                </button>
+                            ))}
+                        </div>
+                    </nav>
+
+                    <main className="max-w-6xl mx-auto px-6 py-12">
+                        {activeTab === 'theory' && (
+                            <div className="space-y-12 transition-all">
+                                <div className="grid md:grid-cols-2 gap-12">
+                                    <div className="space-y-6">
+                                        <h2 className="text-3xl font-bold flex items-center gap-3">
+                                            <Icon name="ShieldCheck" className="text-yellow-400 w-8 h-8" /> Значение слова
+                                        </h2>
+                                        <div className="bg-white/10 p-8 rounded-[2rem] border border-white/10 leading-relaxed text-sky-50">
+                                            <p className="mb-4">
+                                                <b>Айналайын</b> — это уникальное казахское обращение. Оно происходит от глагола <i>«айналу»</i> — кружиться, вращаться.
+                                            </p>
+                                            <p className="mb-4">
+                                                <b>Обряд «Айналу»:</b> В древности близкий человек обходил вокруг больного. Считалось, что так человек «принимает на себя» все невзгоды.
+                                            </p>
+                                            <p>
+                                                <b>Примета:</b> Слово «айналайын» служит мощным оберегом, передавая энергию любви.
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div className="bg-yellow-400 rounded-[2rem] p-8 text-sky-900 flex flex-col justify-center shadow-2xl">
+                                        <h3 className="text-2xl font-black mb-4 uppercase tracking-tighter">Философия Степи</h3>
+                                        <p className="text-lg italic font-medium">
+                                            «Это слово — пароль, по которому казахи узнают друг друга в любой точке мира. В нем заключена вся нежность материнского сердца».
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'research' && (
+                            <div className="space-y-16">
+                                <div className="text-center">
+                                    <h2 className="text-3xl font-bold mb-2">Статистика проекта</h2>
+                                    <p className="opacity-70">Опрос: 61 учащийся 5–11 классов</p>
+                                </div>
+                                <div className="grid md:grid-cols-2 gap-8">
+                                    <div className="bg-white/5 p-8 rounded-3xl border border-white/10 h-80">
+                                        <h3 className="text-xl font-bold mb-4 text-center">Уровень знаний</h3>
+                                        <ResponsiveContainer width="100%" height="100%">
+                                            <PieChart>
+                                                <Pie data={awarenessData} innerRadius={60} outerRadius={80} paddingAngle={5} dataKey="value">
+                                                    {awarenessData.map((entry, index) => <Cell key={index} fill={entry.color} />)}
+                                                </Pie>
+                                                <Tooltip />
+                                            </PieChart>
+                                        </ResponsiveContainer>
+                                    </div>
+                                    <div className="bg-white/5 p-8 rounded-3xl border border-white/10 h-80">
+                                        <h3 className="text-xl font-bold mb-4 text-center">Живой опыт</h3>
+                                        <ResponsiveContainer width="100%" height="100%">
+                                            <BarChart data={usageData}>
+                                                <XAxis dataKey="name" hide />
+                                                <Tooltip />
+                                                <Bar dataKey="value" radius={[10, 10, 0, 0]}>
+                                                    {usageData.map((entry, index) => <Cell key={index} fill={entry.color} />)}
+                                                </Bar>
+                                            </BarChart>
+                                        </ResponsiveContainer>
+                                    </div>
+                                </div>
+                                <div className="py-12">
+                                    <h3 className="text-2xl font-bold text-center mb-10 uppercase tracking-widest">Облако ассоциаций</h3>
+                                    <div className="flex flex-wrap justify-center items-center gap-x-10 gap-y-6 bg-white/5 p-12 rounded-[3rem] border border-dashed border-white/20">
+                                        {associations.map((item, i) => (
+                                            <span key={i} className={`${item.size} ${item.color} font-bold hover:scale-110 transition-transform cursor-default drop-shadow-md`}>
+                                                {item.text}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'poetry' && (
+                            <div className="max-w-4xl mx-auto space-y-12">
+                                <div className="bg-white text-sky-900 p-12 rounded-[3rem] shadow-2xl relative">
+                                    <h3 className="text-2xl font-black mb-8 border-b-2 border-sky-100 pb-4 uppercase">Олжас Сулейменов</h3>
+                                    <div className="text-xl italic space-y-4">
+                                        <p>Кружись, айналайн, Земля моя!</p>
+                                        <p>Как никто, я сегодня тебя понимаю,</p>
+                                        <p>Все болезни твои на себя принимаю...</p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {activeTab === 'media' && (
+                            <div className="text-center">
+                                <h2 className="text-3xl font-bold mb-10">Видеоматериалы</h2>
+                                <div className="grid md:grid-cols-2 gap-8">
+                                    <div className="bg-white/10 p-12 rounded-3xl border border-white/10 aspect-video flex flex-col justify-center items-center">
+                                        <Icon name="Play" className="w-12 h-12 text-yellow-400 mb-4" />
+                                        <p className="font-bold">Выступление (Стихи)</p>
+                                    </div>
+                                    <div className="bg-white/10 p-12 rounded-3xl border border-white/10 aspect-video flex flex-col justify-center items-center">
+                                        <Icon name="ExternalLink" className="w-12 h-12 text-sky-300 mb-4" />
+                                        <p className="font-bold">Интервью с учениками</p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                    </main>
+
+                    <footer className="py-20 border-t border-white/10 text-center opacity-50 text-sm">
+                        <p className="uppercase tracking-widest">Тимирязевская школа • 2026</p>
+                        <p className="italic">Авторы: Дарига и Азиза</p>
+                    </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
